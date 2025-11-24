@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Redefinir - Versão Final</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f4c5c; /* Azul Petróleo */
+            --secondary: #5f9ea0; /* Azul Cadete */
+            --accent: #e36414; /* Laranja Queimado */
+            --bg-page: #e0e6e9;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .slide-container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 1100px;
+            min-height: 620px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-header {
+            padding: 30px 50px 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .slide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .slide-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .slide-content {
+            padding: 40px 50px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 350px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+        }
+        ul li {
+            margin-bottom: 12px;
+            font-size: 18px;
+            display: flex;
+            align-items: flex-start;
+        }
+        ul li i {
+            color: var(--accent);
+            margin-right: 12px;
+            margin-top: 5px;
+        }
+
+        /* --- ESTILOS ESPECÍFICOS --- */
+
+        /* Capa */
+        .cover-slide {
+            background: linear-gradient(135deg, var(--primary) 0%, #092c35 100%);
+            color: white;
+            justify-content: center;
+            padding: 60px;
+            text-align: left;
+            min-height: 600px;
+        }
+        .cover-slide h1 { color: white; font-size: 58px; line-height: 1.1; margin-bottom: 20px; font-family: 'Montserrat', sans-serif; }
+        .cover-slide h2 { color: #a8dadc; font-size: 26px; font-weight: 400; margin-bottom: 40px; }
+        .tag { background: var(--accent); color: white; padding: 8px 16px; border-radius: 50px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; display: inline-block; margin-bottom: 20px; }
+        
+        /* Box de Autores */
+        .authors-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            max-width: 600px;
+        }
+        .authors-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a8dadc;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .authors-list {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Fontes/Referências */
+        .references-box {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 11px; /* Fonte menor para referências */
+            color: #666;
+            line-height: 1.4;
+            border-top: 3px solid #ccc;
+        }
+        .references-box p {
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+        .references-box a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Outros estilos reutilizados */
+        .theory-box { background-color: var(--primary); color: white; padding: 30px; border-radius: 12px; }
+        .theory-box h3 { color: #81e6d9; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        .timeline-container { display: flex; gap: 15px; flex-wrap: wrap; }
+        .timeline-card { flex: 1; min-width: 200px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; }
+        .badge { background: var(--secondary); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
+        .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .method-item { background: #f1f5f9; padding: 20px; border-radius: 10px; text-align: center; }
+        .method-item i { font-size: 30px; color: var(--primary); margin-bottom: 15px; }
+
+        @media (max-width: 768px) {
+            .grid-2, .method-grid { grid-template-columns: 1fr; }
+            .slide-title { font-size: 24px; }
+            .img-wrapper { height: 200px; }
+            .timeline-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: CAPA (Atualizado com Autores) -->
+    <div class="slide-container cover-slide">
+        <div>
+            <span class="tag">Psicologia Social & TCC</span>
+            <h1>Projeto<br>REDEFINIR</h1>
+            <h2>Prevenção, Apoio e Redução de Danos no<br>Consumo Problemático de Pornografia</h2>
+            
+            <div class="authors-box">
+                <div class="authors-title">Equipe do Projeto</div>
+                <div class="authors-list">
+                    Beatriz Pinheiro • João Vitor Silva<br>
+                    Isadora Lima • Morgana Picanço
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; font-size: 14px; opacity: 0.8;">
+                <p style="margin-bottom: 5px;"><i class="fa-solid fa-users"></i> Público: Universitários (18-35 anos)</p>
+                <p style="margin-bottom: 0;"><i class="fa-solid fa-brain"></i> Metodologia: Terapia Cognitivo-Comportamental</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: JUSTIFICATIVA (Atualizado com Fontes) -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Justificativa e Problematização</div>
+            <div class="slide-number">01</div>
+        </div>
+        <div class="slide-content">
+            <div class="grid-2" style="align-items: start;">
+                <div>
+                    <p><strong>Cenário Atual:</strong> Relatórios globais indicam o Brasil como um dos maiores consumidores de conteúdo adulto online.</p>
+                    <div style="background: #e0f2f1; padding: 20px; border-left: 5px solid var(--secondary); border-radius: 0 8px 8px 0; margin-bottom: 20px;">
+                        <h3>Impactos Psicossociais</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-exclamation"></i> Baixa autoestima e distorção da autoimagem;</li>
+                            <li><i class="fa-solid fa-circle-exclamation"></i> Alterações na satisfação sexual real;</li>
+                            <li><i class="fa-solid fa-circle-exclamation"></i> Isolamento social como recurso de coping.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="img-wrapper" style="height: 250px;">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop" alt="Pessoas conectadas digitalmente">
+                </div>
+            </div>
+
+            <!-- FONTES ADICIONADAS AQUI -->
+            <div class="references-box">
+                <strong>Fontes:</strong>
+                <p>ACRÍTICA. Brasil é o 7º maior país consumidor de pornografia no mundo. Manaus, 2023. Disponível em: <a href="https://www.acritica.com/geral/brasil-e-o-7-maior-pais-consumidor-de-pornografia-no-mundo-1.363791">acritica.com</a>. Acesso em: 23 nov. 2025.</p>
+                <p>EM.COM.BR. 22 milhões de brasileiros consomem pornografia regularmente, aponta especialista. Belo Horizonte, 2023. Disponível em: <a href="https://www.em.com.br/app/noticia/saude-e-bem-viver/2023/04/26/interna_bem_viver,1486087/excesso-de-pornografia-faz-o-cerebro-regredir-a-um-estagio-infantil.shtml">em.com.br</a>. Acesso em: 23 nov. 2025.</p>
+                <p>CORREIO BRAZILIENSE. Especialistas alertam para os perigos do vício em pornografia digital. Brasília, 2024. Disponível em: <a href="https://www.correiobraziliense.com.br/brasil/2024/10/6975633-especialistas-alertam-para-os-perigos-do-vicio-em-pornografia-digital.html">correiobraziliense.com.br</a>. Acesso em: 23 nov. 2025.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: OBJETIVOS -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Objetivos do Projeto</div>
+            <div class="slide-number">02</div>
+        </div>
+        <div class="slide-content">
+            <div class="grid-2">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1000&auto=format&fit=crop" alt="Planejamento estratégico">
+                </div>
+                <div>
+                    <h3 style="color: var(--primary);">Objetivo Geral</h3>
+                    <p style="border-left: 4px solid var(--accent); padding-left: 15px; margin-bottom: 30px;">
+                        Reduzir impactos negativos do uso problemático em universitários através de psicoeducação, grupos de apoio e fortalecimento de vínculos.
+                    </p>
+                    <h3>Objetivos Específicos</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Compreensão crítica dos efeitos psicossociais.</li>
+                        <li><i class="fa-solid fa-check"></i> Estratégias de redução de danos e autocontrole.</li>
+                        <li><i class="fa-solid fa-check"></i> Produção de material educativo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: ABORDAGEM TEÓRICA (TCC) -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Abordagem Teórica (TCC)</div>
+            <div class="slide-number">03</div>
+        </div>
+        <div class="slide-content">
+            <div class="grid-2">
+                <div class="theory-box">
+                    <h3>Aaron Beck (Década de 1960)</h3>
+                    <p style="font-size: 16px;">A mudança psicológica ocorre quando o indivíduo aprende a identificar, questionar e substituir padrões de pensamento disfuncionais.</p>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.3); margin: 20px 0;">
+                    <p style="font-weight: bold;">Aplicação no Projeto:</p>
+                    <ul style="font-size: 16px;">
+                        <li style="color:white;"><i class="fa-solid fa-brain" style="color:#81e6d9"></i> Reestruturação de crenças ("não consigo parar").</li>
+                        <li style="color:white;"><i class="fa-solid fa-shield-halved" style="color:#81e6d9"></i> Identificação de gatilhos emocionais.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Foco Metodológico</h3>
+                    <p>Não tratamos apenas o comportamento final (o uso da pornografia), mas a <strong>cadeia cognitiva</strong> que leva a ele:</p>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 20px; text-align: center; font-size: 14px; font-weight: bold;">
+                        <div style="background:#e2e8f0; padding:10px; border-radius:8px;">Gatilho<br>(Solidão)</div>
+                        <i class="fa-solid fa-arrow-right" style="color: var(--primary);"></i>
+                        <div style="background:#e2e8f0; padding:10px; border-radius:8px;">Pensamento<br>Automático</div>
+                        <i class="fa-solid fa-arrow-right" style="color: var(--primary);"></i>
+                        <div style="background:#ffebee; padding:10px; border-radius:8px; color: var(--accent);">Ação<br>Compulsiva</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: TÉCNICAS E FERRAMENTAS -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Metodologia e Técnicas</div>
+            <div class="slide-number">04</div>
+        </div>
+        <div class="slide-content">
+            <div class="method-grid">
+                <div class="method-item">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <h4>Psicoeducação</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Explicar neurobiologia e reforço dopaminérgico para reduzir a culpa.</p>
+                </div>
+                <div class="method-item">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <h4>Monitoramento</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Diários de registro para identificar padrões e horários de risco.</p>
+                </div>
+                <div class="method-item">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h4>Controle de Estímulos</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Modificação ambiental e bloqueadores digitais.</p>
+                </div>
+                <div class="method-item">
+                    <i class="fa-solid fa-rotate"></i>
+                    <h4>Reestruturação Cognitiva</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Técnica ABC para desafiar pensamentos permissivos.</p>
+                </div>
+                <div class="method-item">
+                    <i class="fa-solid fa-water"></i>
+                    <h4>Mindfulness (Urge Surfing)</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Aprender a "surfar" a vontade sem agir sobre ela.</p>
+                </div>
+                <div class="method-item">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>Prevenção de Recaída</h4>
+                    <p style="font-size: 14px; margin-top: 10px;">Planos de emergência para momentos de crise.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: CRONOGRAMA FASE 1 -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Mês 1: Consciência</div>
+            <div class="slide-number">05</div>
+        </div>
+        <div class="slide-content">
+            <div class="timeline-container">
+                <div class="timeline-card">
+                    <span class="badge">Encontro 1</span>
+                    <h4>Acolhimento</h4>
+                    <p style="font-size: 14px;">Contrato de participação e introdução à neurobiologia do vício.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 2</span>
+                    <h4>O Ciclo</h4>
+                    <p style="font-size: 14px;">Mapeamento do ciclo da compulsão e identificação de gatilhos pessoais.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 3</span>
+                    <h4>Monitoramento</h4>
+                    <p style="font-size: 14px;">Análise dos diários e treino de percepção corporal.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 4</span>
+                    <h4>Pensamentos</h4>
+                    <p style="font-size: 14px;">Identificação de pensamentos automáticos e distorções cognitivas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: CRONOGRAMA FASE 2 -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Mês 2: Ferramentas de Mudança</div>
+            <div class="slide-number">06</div>
+        </div>
+        <div class="slide-content">
+            <div class="timeline-container">
+                <div class="timeline-card">
+                    <span class="badge">Encontro 5</span>
+                    <h4>Técnica ABC</h4>
+                    <p style="font-size: 14px;">Reestruturação cognitiva e cartões de enfrentamento.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 6</span>
+                    <h4>Ambiente</h4>
+                    <p style="font-size: 14px;">Plano de ambiente protegido e higiene digital.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 7</span>
+                    <h4>Regulação</h4>
+                    <p style="font-size: 14px;">Lidar com HALT (Fome, Raiva, Solidão, Cansaço).</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 8</span>
+                    <h4>Substituição</h4>
+                    <p style="font-size: 14px;">Implementação de atividades alternativas ao comportamento.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: CRONOGRAMA FASE 3 -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Mês 3: Manutenção e Socialização</div>
+            <div class="slide-number">07</div>
+        </div>
+        <div class="slide-content">
+            <div class="timeline-container">
+                <div class="timeline-card">
+                    <span class="badge">Encontro 9</span>
+                    <h4>Mindfulness</h4>
+                    <p style="font-size: 14px;">Prática guiada de observação do impulso.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 10</span>
+                    <h4>Social</h4>
+                    <p style="font-size: 14px;">Treino de habilidades sociais e expectativas reais.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 11</span>
+                    <h4>Prevenção</h4>
+                    <p style="font-size: 14px;">Plano de segurança contra recaídas.</p>
+                </div>
+                <div class="timeline-card">
+                    <span class="badge">Encontro 12</span>
+                    <h4>Encerramento</h4>
+                    <p style="font-size: 14px;">Feedback, encaminhamentos e celebração.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: DIVULGAÇÃO -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div class="slide-title">Captação e Divulgação</div>
+            <div class="slide-number">08</div>
+        </div>
+        <div class="slide-content">
+            <div class="grid-2">
+                <div style="border: 2px dashed var(--primary); padding: 30px; text-align: center; border-radius: 15px;">
+                    <h2 style="color: var(--accent); margin-bottom: 10px;">Projeto REDEFINIR</h2>
+                    <p><em>"Você sente que o uso de pornografia tem afetado sua concentração ou autoestima?"</em></p>
+                    <div style="background: var(--primary); color: white; padding: 10px; margin: 15px 0; border-radius: 5px;">Workshop Gratuito e Confidencial</div>
+                    <p style="font-size: 14px;">Apoio baseado em evidências e livre de julgamentos.</p>
+                </div>
+                <div>
+                    <h3>Fluxo de Entrada</h3>
+                    <ul>
+                        <li><strong>1. Divulgação:</strong> Cartazes, redes sociais dos C.A.s e murais.</li>
+                        <li><strong>2. QR Code:</strong> Link direto para pré-inscrição.</li>
+                        <li><strong>3. Triagem:</strong> Entrevista breve para alinhar expectativas (foco educativo, não clínico profundo).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: FINAL -->
+    <div class="slide-container" style="background-color: var(--primary); color: white; justify-content: center; align-items: center; text-align: center;">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 48px; margin-bottom: 20px;">Obrigado!</h1>
+        <p style="font-size: 20px; max-width: 700px; margin-bottom: 40px;">"Compreender seus próprios padrões é o primeiro passo para transformá-los."</p>
+        <div>
+            <p><i class="fa-solid fa-envelope"></i> contato@redefinir.edu.br</p>
+            <p><i class="fa-brands fa-instagram"></i> @projeto.redefinir</p>
+        </div>
+    </div>
+
+</body>
+</html>
